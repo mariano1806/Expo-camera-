@@ -1,24 +1,22 @@
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, Button, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import type { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../Navigation";
 
-type HomeScreenNavigationProp = StackNavigationProp<RootStackParamList, "Home">;
-
 export const HomeScreen = () => {
-  const navigation = useNavigation<HomeScreenNavigationProp>();
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Bienvenido al Home</Text>
 
-      <TouchableOpacity
-        style={styles.button}
-        onPress={() => navigation.navigate("Camera")}
-      >
-        <Text style={styles.buttonText}>Tomar otra foto</Text>
-      </TouchableOpacity>
+      <View style={styles.adminButtonsContainer}>
+        <Button
+          title="Gestionar Productos"
+          onPress={() => navigation.navigate("ProductManagement")}
+        />
+      </View>
     </View>
   );
 };
@@ -37,16 +35,10 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginBottom: 20,
   },
-  button: {
-    backgroundColor: "#FF4500",
-    paddingVertical: 15,
-    paddingHorizontal: 30,
-    borderRadius: 10,
-  },
-  buttonText: {
-    color: "#fff",
-    fontWeight: "bold",
-    fontSize: 16,
+  adminButtonsContainer: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    width: "100%",
+    marginTop: 20,
   },
 });
-
