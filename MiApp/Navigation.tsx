@@ -7,6 +7,7 @@ import { HomeScreen } from './screens/Home';
 import FacialLogin from "./screens/FacialLogin";
 import FacialRegister from "./screens/FacialRegister";
 import { RegisterScreen } from './screens/Registro';
+import ProductManagement from './screens/ProductManagement';
 
 export type RootStackParamList = {
   Login: undefined;
@@ -15,6 +16,7 @@ export type RootStackParamList = {
   FacialLogin: undefined;
   FacialRegister: undefined;
   Register: undefined;
+  ProductManagement: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -33,6 +35,7 @@ const Navigation = () => {
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="FacialLogin" component={FacialLogin} />
         <Stack.Screen name="FacialRegister" component={FacialRegister} />
+        <Stack.Screen name="ProductManagement" component={ProductManagement} />
       </Stack.Navigator>
     </NavigationContainer>
   );

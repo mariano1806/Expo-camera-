@@ -23,7 +23,7 @@ export const LoginScreen = () => {
 
   const handleLogin = () => {
     if (email === 'admin' && password === 'admin') {
-      navigation.navigate('Camera');
+      navigation.navigate('Home');
     }
   };
 
